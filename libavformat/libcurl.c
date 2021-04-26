@@ -38,7 +38,7 @@
 #include "libavutil/mem.h"
 #include "libavutil/opt.h"
 #include "libavutil/thread.h"
-#include "libavutil/time.h"
+#include "libavutil/avtime.h"
 
 #include "avformat.h"
 #include "http.h"

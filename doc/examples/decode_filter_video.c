@@ -36,7 +36,7 @@
 #include <libavfilter/buffersrc.h>
 #include <libavutil/mem.h>
 #include <libavutil/opt.h>
-#include <libavutil/time.h>
+#include <libavutil/avtime.h>
 
 const char *filter_descr = "scale=78:24,transpose=cclock";
 /* other way:

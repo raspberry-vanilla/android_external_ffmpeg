@@ -35,7 +35,7 @@
 #include "dnn_filter_common.h"
 #include "video.h"
 #include "libswscale/swscale.h"
-#include "libavutil/time.h"
+#include "libavutil/avtime.h"
 
 #if CONFIG_DNN_ONNX_D3D12
 #include "libavutil/hwcontext_d3d12va.h"

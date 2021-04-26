@@ -28,7 +28,7 @@
 #include "filters.h"
 #include "dnn_filter_common.h"
 #include "video.h"
-#include "libavutil/time.h"
+#include "libavutil/avtime.h"
 #include "libavutil/avstring.h"
 #include "libavutil/detection_bbox.h"
 #include "libavutil/fifo.h"

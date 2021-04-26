@@ -34,7 +34,7 @@
 #include "libavutil/mathematics.h"
 #include "libavutil/mem.h"
 #include "libavutil/qsort.h"
-#include "libavutil/time.h"
+#include "libavutil/avtime.h"
 
 #include "ffplay_list.h"
 
