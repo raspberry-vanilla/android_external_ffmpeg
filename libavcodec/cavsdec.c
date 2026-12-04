@@ -587,12 +587,13 @@ static int decode_residual_block(AVSContext *h, GetBitContext *gb,
         level_buf[i] = level;
         run_buf[i]   = run;
     }
-    if ((ret = dequant(h, level_buf, run_buf, block, dequant_mul[qp],
-                      dequant_shift[qp], i)) < 0)
-        return ret;
-    h->cdsp.cavs_idct8_add(dst, block, stride);
+    ret = dequant(h, level_buf, run_buf, block, dequant_mul[qp],
+                  dequant_shift[qp], i);
+    if (ret >= 0)
+        h->cdsp.cavs_idct8_add(dst, block, stride);
+    /* dequant() can write before it fails, so always clear the block */
     h->bdsp.clear_block(block);
-    return 0;
+    return ret;
 }
 
 
@@ -1316,8 +1317,9 @@ static int cavs_decode_frame(AVCodecContext *avctx, AVFrame *rframe,
             if (!h->got_keyframe)
                 break;
             h->stc = stc;
-            if (decode_pic(h))
-                break;
+            ret = decode_pic(h);
+            if (ret < 0)
+                return ret;
             *got_frame = 1;
             if (h->cur.f->pict_type != AV_PICTURE_TYPE_B) {
                 if (h->DPB[!h->low_delay].f->data[0]) {

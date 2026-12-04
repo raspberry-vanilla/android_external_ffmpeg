@@ -2,6 +2,45 @@ Entries are sorted chronologically from oldest to youngest within each release,
 releases are sorted from youngest to oldest.
 
 version 9.0.3:
+ avutil/hwcontext_cuda: drain queued copies on transfer error
+ avfilter/dnn: replace DNNCond by AVCond
+ avfilter/dnn_backend_torch: fix missing ret in async error path
+ avfilter/dnn: fix teardown hang in ONNX backend with nireq >= 2
+ avutil/hwcontext_cuda: return the error code from cuda_transfer_data()
+ avformat/dashdec: pace fragment-open retries to avoid exhausting max reloads on live content
+ avformat/dashdec: keep timeline position in ticks on manifest refresh
+ avformat/dashdec: compute segment bounds after refreshing manifest
+ avcodec/libaribcaption: seed the bitmap CLUT once per caption
+ avcodec/cavsdec: clear the residual after a failed dequant
+ avcodec/cavsdec: check decode_pic() return value
+ avformat/hls: accept EXT-X-START in Master Playlists
+ avfilter/dnn_backend_torch: wait only for the inference requests that were created
+ vulkan_decode: keep DRM modifiers off the DPB pool when DISTINCT is set
+ avformat/mov: allow explicit zero sample sizes in trun
+ avfilter/vf_scale_cuda: quantize generic output to source depth
+ avfilter/vf_scale_cuda: regenerate filters for cropped frames
+ avfilter/vf_scale_cuda: encapsulate generic filter resources
+ avfilter/vf_scale_cuda: select separable passes per plane
+ avfilter/dnn: fix race when querying queue length
+ avfilter/dnn: prevent crash on parameterless LibTorch models
+ avcodec/lcevcdec: flush pictures on decoder flush
+ avcodec/libaribcaption: free the render result after converting it
+ avcodec/vulkan_encode_av1: zero constantQIndex when rate control is on
+ avcodec/vulkan_encode_av1: name the second P reference consistently
+ avformat/cafdec: reject out of range priming and remainder frames
+ avcodec/hevc: initialize inverse quantization tables through QP 75
+ avcodec/dxva2: limit the surface pool to 127 surfaces
+ avcodec/vulkan_encode_av1: use PRIMARY_REF_NONE for key frames
+ avcodec/libaribcaption: iterate bitmap rects over images, not regions
+ avcodec/opus/rc: avoid a 32-bit shift when flushing raw bits
+ avformat/tls_gnutls, tls_openssl: fix AVERROR_EXIT in write callbacks
+ avfilter/dnn_filter_common: free the options of the DNN child contexts
+ configure: select bswapdsp for the h264 and vvc decoders
+ avformat/rtpdec: propagate SRTP setup errors to the caller
+ avcodec/j2kenc: init bitstream after writing SOP
+ avutil/hwcontext_opencl: don't fall through between mapping types
+ swscale/graph: ensure intermediate buffers have extra line padding
+ fftools/ffmpeg: disable stdin interaction when fd 0 is closed
  avcodec/v210dec: keep SIMD stores within the decoded row
  aarch64/vvc: Fix 16-bit overflow in SME2 ALF luma filter
  avformat/rtpdec_av1: assemble the temporal unit in a packet of the PayloadContext instead of the caller's shared AVPacket
