@@ -758,12 +758,11 @@ static int set_sps(HEVCContext *s, HEVCLayerContext *l, const HEVCSPS *sps)
         if (ret < 0)
             goto fail;
 
-        av_refstruct_unref(&s->vps);
-
         ff_hevc_pred_init(&s->hpc,     sps->bit_depth);
         ff_hevc_dsp_init (&s->hevcdsp, sps->bit_depth);
         ff_videodsp_init (&s->vdsp,    sps->bit_depth);
     }
+    av_refstruct_unref(&s->vps);
 
     l->sps    = av_refstruct_ref_c(sps);
     s->vps    = av_refstruct_ref_c(sps->vps);
