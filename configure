@@ -6426,12 +6426,6 @@ probe_libc host_
 
 # hacks for compiler/libc/os combinations
 
-case $libc_type in
-    bionic)
-        add_compat strtod.o strtod=avpriv_strtod
-        ;;
-esac
-
 check_compile_assert flt_lim "float.h limits.h" "DBL_MAX == (double)DBL_MAX" ||
     add_cppflags '-I\$(SRC_PATH)/compat/float'
 
